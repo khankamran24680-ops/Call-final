@@ -1,4 +1,4 @@
-name: Build FastCall v3.0 APK
+name: Build FastCall v3.1 APK
 
 on:
   push:
@@ -13,12 +13,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip FastCall v3.0 ZIP into fresh folder
+      - name: Unzip FastCall v3.1 ZIP into fresh folder
         run: |
           rm -rf build_src
           mkdir -p build_src
-          if [ -f "FastCall-v3.0-GoogleCallUI.zip" ]; then
-            ZIP_FILE="FastCall-v3.0-GoogleCallUI.zip"
+          if [ -f "FastCall-v3.1-FIXED.zip" ]; then
+            ZIP_FILE="FastCall-v3.1-FIXED.zip"
           else
             ZIP_FILE=$(ls -t *.zip | head -n 1)
           fi
@@ -46,6 +46,6 @@ jobs:
       - name: Upload FastCall APK
         uses: actions/upload-artifact@v4
         with:
-          name: FastCall-v3.0-debug-apk
+          name: FastCall-v3.1-debug-apk
           path: build_src/**/build/outputs/apk/debug/*.apk
           
